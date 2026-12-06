@@ -563,6 +563,10 @@ img.pv{background-size:cover;background-position:center;background-repeat:no-rep
 
 /* 2.4.0: "3 left" next to the price: red, small, calm */
 .left-tag{display:inline-block;margin-left:8px;color:var(--chilli,#C0392B);font-size:12px;font-weight:600;vertical-align:middle;white-space:nowrap}
+.dish{position:relative}
+.left-tag.corner{position:absolute;top:8px;right:8px;margin:0;background:var(--surface,#fff);border-radius:99px;padding:3px 9px;box-shadow:0 1px 4px rgba(0,0,0,.18);z-index:1}
+.left-tag.zero{color:#fff;background:var(--chilli,#C0392B)}
+.left-tag.zero:not(.corner){padding:1px 7px;border-radius:99px}
 .dd-price-card .left-tag{display:block;margin:4px 0 0}
 
 /* 2.5.0 AI replies: visible label + typing dots */
