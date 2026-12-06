@@ -666,3 +666,15 @@ body.shop[data-view="chat"]{
 .cc-old{margin-top:4px;color:var(--muted);font-size:12.5px;font-style:italic}
 .cc.replaced,.cc.expired{opacity:.6}
 .cc.replaced .cc-line,.cc.expired .cc-line{text-decoration:line-through}
+
+/* 2.9.0 Track rider: fixed map (no pinch/drag), bike icon, zooms by itself */
+.trk-btn{align-self:flex-start;white-space:nowrap}
+.trk-sheet{padding-bottom:16px}
+.trk-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}.trk-head b{flex:1;min-width:0}
+.trk-x{background:none;border:0;font-size:18px;color:var(--muted);padding:4px 8px}
+.trk-map{position:relative;overflow:hidden;height:min(62vh,460px);border-radius:14px;background:var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.trk-pic{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;transition:transform 1.2s ease,width 1.2s ease,height 1.2s ease;pointer-events:none}
+.trk-bike{position:absolute;left:0;top:0;width:44px;height:44px;transition:transform 1.2s ease;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));pointer-events:none}
+.trk-bike[hidden]{display:none}
+.trk-note{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+@media (prefers-reduced-motion:reduce){.trk-pic,.trk-bike{transition:none}}
