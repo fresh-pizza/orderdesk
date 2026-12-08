@@ -678,3 +678,11 @@ body.shop[data-view="chat"]{
 .trk-bike[hidden]{display:none}
 .trk-note{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
 @media (prefers-reduced-motion:reduce){.trk-pic,.trk-bike{transition:none}}
+/* 2.10.0 login wall: real categories, blurred stand-in cards; the sign-in pop-up opens on top */
+.wall-side{position:relative;cursor:pointer;min-height:calc(100dvh - var(--topH) - 70px)}
+.wall-dishes{filter:blur(7px);opacity:.75;pointer-events:none;user-select:none;-webkit-user-select:none}
+.wall-fake .ph{background:hsl(var(--h) 45% 82%)}
+.wf-bar{display:block;height:13px;border-radius:7px;background:color-mix(in srgb,var(--ink) 16%,transparent);margin:3px 0}
+.wf-bar.thin{height:9px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.wf-bar.price{width:42px;margin:0}
+.wf-dot{width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent,#ff7a1a) 55%,transparent)}

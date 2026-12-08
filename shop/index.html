@@ -19,9 +19,10 @@
 window.__odEarly = (function () {
   try {
     var U = 'https://qgoyengzjgsxpqkhhyjm.supabase.co/rest/v1/', K = 'sb_publishable_guwA3lmtAw61a5ks898qoQ_i07f7y3q';
-    var h = { apikey: K }, ac = window.AbortController ? new AbortController() : null; // shop.js can cancel a hung request
+    var h = { apikey: K }, ac = window.AbortController ? new AbortController() : null, inn = false; // shop.js can cancel a hung request
     try { // a signed-in customer asks as themselves (so they also see their own reviews); an expired sign-in is left to the shop
       var a = JSON.parse(localStorage.getItem('od-shop-auth') || 'null');
+      inn = !!(a && (a.refresh_token || a.access_token)); // 2.10.0 login wall: signed out = no dishes asked for, only the settings
       if (a && a.access_token && a.expires_at * 1000 > Date.now() + 60000) h.Authorization = 'Bearer ' + a.access_token;
     } catch (e) {}
     var go = function (path, post) {
@@ -34,16 +35,16 @@ window.__odEarly = (function () {
       pr.catch(function () {}); // a failure before shop.js is ready: shop.js handles it (asks again)
       return pr;
     };
-    return { settings: go('settings?select=*&id=eq.business'), menu: go('menu?select=*&deleted=eq.false'),
-      reviews: go('reviews?select=*&order=created_at.desc&limit=500'), sales: go('rpc/dish_sales', true),
+    return { settings: go('settings?select=*&id=eq.business'), menu: inn ? go('menu?select=*&deleted=eq.false') : null,
+      reviews: inn ? go('reviews?select=*&order=created_at.desc&limit=500') : null, sales: inn ? go('rpc/dish_sales', true) : null,
       stop: function () { try { if (ac) ac.abort(); } catch (e) {} } };
   } catch (e) { return null; }
 })();
 </script>
 <link rel="icon" href="../icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../app.css?v=2.9.0">
-<link rel="stylesheet" href="shop.css?v=2.9.0">
+<link rel="stylesheet" href="../app.css?v=2.10.0">
+<link rel="stylesheet" href="shop.css?v=2.10.0">
 </head>
 <body class="shop">
 <header class="top" id="top"></header>
@@ -63,6 +64,6 @@ setTimeout(function () {
 <div id="modal" hidden></div>
 <div id="toast" role="status" hidden></div>
 <script src="../supabase.js"></script>
-<script src="shop.js?v=2.9.0"></script>
+<script src="shop.js?v=2.10.0"></script>
 </body>
 </html>
