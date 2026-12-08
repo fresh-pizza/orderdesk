@@ -686,3 +686,33 @@ body.shop[data-view="chat"]{
 .wf-bar.thin{height:9px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .wf-bar.price{width:42px;margin:0}
 .wf-dot{width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent,#ff7a1a) 55%,transparent)}
+/* 2.11.0 customer map on the tiles (engine shared with the admin's Delivery map) */
+.tm-wrap{position:relative;overflow:hidden;height:min(64vh,500px);border-radius:16px;background:#ECEEE9;touch-action:none;user-select:none;-webkit-user-select:none}
+.tm-layer,.tm-marks{position:absolute;inset:0;pointer-events:none}
+.tm-t{position:absolute;left:0;top:0;width:256px;height:256px;transform-origin:0 0;max-width:none;-webkit-user-drag:none}
+.tm-marks .tm-m{position:absolute;left:0;top:0;width:0;height:0}
+.tm-marks .tm-m>*{position:absolute}
+.tm-attr{position:absolute;right:6px;bottom:4px;font-size:9px;color:#5b605c;background:rgba(255,255,255,.7);padding:0 4px;border-radius:4px}
+.trk-frame{position:relative;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+.trk-map-btn{border-color:var(--line)}
+.trk-lbl{position:absolute;left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font:600 11px/1.25 inherit;font-style:normal;color:#1c1f1d;background:rgba(255,255,255,.93);padding:2px 7px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.trk-dot{left:0;top:0;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;background:#fff;border:3.5px solid #ff7a1a;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.trk-dot .trk-lbl{top:11px;font-size:9.5px;font-weight:600;padding:1px 5px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.trk-lbl.hide{visibility:hidden}
+.trk-home{left:0;top:0;transform:translate(-50%,-100%);width:40px;height:48px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.trk-home .trk-lbl{top:50px}
+.trk-bk{left:0;top:0;width:0;height:0}
+.trk-bob{position:absolute;left:-22px;top:-22px;width:44px;height:44px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));animation:trkBob 2.2s ease-in-out infinite}
+.trk-bob.flip svg{transform:scaleX(-1)}
+.trk-ring{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:rgba(255,122,26,.35);animation:trkRing 2s ease-out infinite}
+.trk-dist{position:absolute;left:0;top:-52px;transform:translateX(-50%);white-space:nowrap;font:700 13px/1 inherit;font-style:normal;color:#fff;background:#1c1f1d;padding:6px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.trk-dist::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#1c1f1d}
+.trk-dist[hidden]{display:none}
+@keyframes trkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes trkRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.trk-bob,.trk-ring{animation:none}}
+.trk-panel{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px}
+.trk-bar:has(.trk-title:empty){display:none}
+.trk-bar{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.trk-bar .trk-note{margin:0;font-size:12px;color:var(--muted);text-align:right}
+.tm-wrap.trk-tiles{height:min(48vh,340px)}
