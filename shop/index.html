@@ -36,15 +36,15 @@ window.__odEarly = (function () {
       return pr;
     };
     return { settings: go('settings?select=*&id=eq.business'), menu: inn ? go('menu?select=*&deleted=eq.false') : null,
-      reviews: inn ? go('reviews?select=*&order=created_at.desc&limit=500') : null, sales: inn ? go('rpc/dish_sales', true) : null,
+      reviews: inn ? go('reviews?select=*&order=created_at.desc&limit=500') : null,
       stop: function () { try { if (ac) ac.abort(); } catch (e) {} } };
   } catch (e) { return null; }
 })();
 </script>
 <link rel="icon" href="../icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../app.css?v=2.11.0">
-<link rel="stylesheet" href="shop.css?v=2.11.0">
+<link rel="stylesheet" href="../app.css?v=2.12.0">
+<link rel="stylesheet" href="shop.css?v=2.12.0">
 </head>
 <body class="shop">
 <header class="top" id="top"></header>
@@ -64,6 +64,6 @@ setTimeout(function () {
 <div id="modal" hidden></div>
 <div id="toast" role="status" hidden></div>
 <script src="../supabase.js"></script>
-<script src="shop.js?v=2.11.0"></script>
+<script src="shop.js?v=2.12.0"></script>
 </body>
 </html>
