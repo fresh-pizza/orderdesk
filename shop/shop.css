@@ -408,6 +408,7 @@ body.shop{background:var(--bg)}
 .add-step .as-n{min-width:14px;font-size:15px}
 .svc-ic{display:inline-grid;margin:0;vertical-align:0}
 .svc-ic.day{color:#E39A00}.svc-ic.night{color:#6657D6}
+.svc-ic.both{display:inline-flex;gap:1px;color:#E39A00}.svc-ic.both svg:last-child{color:#6657D6}
 /* basket bar: floating dark rectangle */
 .cartbar{background:#232323;color:#fff;border:0;border-radius:var(--r);margin:0 12px 10px;box-shadow:0 10px 26px rgba(0,0,0,.3);padding:8px 8px 8px 10px;gap:12px}
 @media (min-width:760px){.cartbar{max-width:728px;margin:0 auto 12px;border:0;border-radius:var(--r)}}
