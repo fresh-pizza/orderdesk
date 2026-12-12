@@ -716,4 +716,9 @@ body.shop[data-view="chat"]{
 .trk-bar:has(.trk-title:empty){display:none}
 .trk-bar{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
 .trk-bar .trk-note{margin:0;font-size:12px;color:var(--muted);text-align:right}
+.trk-bar.q{flex-direction:column;align-items:flex-start;gap:2px}
+.trk-bar.q .trk-note{text-align:left;font-size:13px}
+.trk-wait{animation:trkBlink 1.4s ease-in-out infinite}
+@keyframes trkBlink{0%,100%{opacity:1}50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.trk-wait{animation:none;opacity:.7}}
 .tm-wrap.trk-tiles{height:min(48vh,340px)}
